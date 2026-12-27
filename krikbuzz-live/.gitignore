@@ -19,3 +19,9 @@ build/
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Local SQLite database files
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
