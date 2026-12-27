@@ -5,7 +5,8 @@ const { connectDatabase } = require('./config/prisma');
 const { initWebSocketServer } = require('./services/wsServer');
 const { startDemoSimulator } = require('./services/demoSimulator');
 
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT) || 5000;
+const HOST = process.env.HOST || '0.0.0.0';
 
 const startServer = async () => {
   try {
@@ -24,8 +25,8 @@ const startServer = async () => {
       process.exit(1);
     });
 
-    server.listen(PORT, async () => {
-      console.log(`Krikbuzz Live API running on http://localhost:${PORT}`);
+    server.listen(PORT, HOST, async () => {
+      console.log(`Krikbuzz Live API running on http://${HOST}:${PORT}`);
       await startDemoSimulator();
     });
 

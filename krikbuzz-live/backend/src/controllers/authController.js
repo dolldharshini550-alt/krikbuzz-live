@@ -1,4 +1,4 @@
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 const { prisma } = require('../config/prisma');
 const { signAccessToken } = require('../services/tokenService');
 const { verifyGoogleIdToken } = require('../services/googleAuthService');

@@ -4,10 +4,14 @@ node_modules/
 
 # Environment & Secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 */.env
-*/.env.local
+*/.env.*
+!*/.env.example
+*/*/.env
+*/*/.env.*
+!*/*/.env.example
 
 # Build outputs
 dist/

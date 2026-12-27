@@ -14,21 +14,23 @@ const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 const app = express();
 
 const port = process.env.PORT || 5000;
+const isProduction = process.env.NODE_ENV === 'production';
+const normalizeOrigin = (origin) => origin.trim().replace(/\/+$/, '');
+const configuredOrigins = (process.env.CLIENT_URL || (isProduction ? '' : 'http://localhost:5173'))
+  .split(',')
+  .map(normalizeOrigin)
+  .filter(Boolean);
 const allowedOrigins = Array.from(
   new Set([
-    ...(process.env.CLIENT_URL || 'http://localhost:5173')
-      .split(',')
-      .map((o) => o.trim())
-      .filter(Boolean),
-    `http://localhost:${port}`,
-    `http://127.0.0.1:${port}`,
+    ...configuredOrigins,
+    ...(isProduction ? [] : [`http://localhost:${port}`, `http://127.0.0.1:${port}`]),
   ])
 );
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
         return callback(null, true);
       }
       return callback(new Error('CORS policy: Origin not allowed'));
@@ -44,7 +46,7 @@ app.use((_req, res, next) => {
 });
 
 app.get('/api/health', (_req, res) => {
-  res.status(200).json({ status: 'ok', database: 'sqlite' });
+  res.status(200).json({ status: 'ok', database: 'mysql' });
 });
 
 app.use('/api/auth', authRoutes);

@@ -6,7 +6,7 @@ const prisma = new PrismaClient({
 
 const connectDatabase = async () => {
   await prisma.$connect();
-  console.log('SQLite connected via Prisma ORM');
+  console.log('MySQL connected via Prisma ORM');
 };
 
 module.exports = { prisma, connectDatabase };
