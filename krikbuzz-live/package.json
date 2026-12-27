@@ -1,0 +1,15 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Krikbuzz Live - Full-Stack Cricket Live Score & AI Analytics Platform",
+  "scripts": {
+    "dev": "concurrently -n BACKEND,FRONTEND -c cyan,green \"npm --prefix backend start\" \"npm --prefix frontend run dev\"",
+    "dev:watch": "concurrently -n BACKEND,FRONTEND -c cyan,green \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "build": "npm --prefix frontend run build",
+    "test:backend": "npm --prefix backend run test:auth && npm --prefix backend run test:phase2 && npm --prefix backend run test:phase3"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  FAN
+  ADMIN
+}
+
+enum MatchStatus {
+  UPCOMING
+  LIVE
+  COMPLETED
+  ABANDONED
+}
+
+enum ExtraType {
+  NONE
+  WIDE
+  NOBALL
+  BYE
+  LEGBYE
+}
+
+model User {
+  id          Int          @id @default(autoincrement())
+  name        String
+  email       String       @unique
+  password    String?
+  googleId    String?      @unique
+  role        Role         @default(FAN)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  predictions Prediction[]
+  chats       Chat[]
+
+  @@index([role])
+}
+
+model Match {
+  id             Int          @id @default(autoincrement())
+  teamA          String
+  teamB          String
+  venue          String
+  status         MatchStatus  @default(UPCOMING)
+  oversLimit     Int          @default(5)
+  playersPerSide Int          @default(6)
+  isDemo         Boolean      @default(false)
+  resultText     String?
+  createdAt      DateTime     @default(now())
+  balls          Ball[]
+  predictions    Prediction[]
+  chats          Chat[]
+
+  @@index([status, createdAt])
+  @@index([isDemo, createdAt])
+}
+
+model Ball {
+  id              Int       @id @default(autoincrement())
+  matchId         Int
+  innings         Int
+  seq             Int
+  over            Int
+  ballNumber      Int
+  batsman         String    @default("Batter 1")
+  nonStriker      String    @default("Batter 2")
+  bowler          String    @default("Bowler 1")
+  runs            Int       @default(0)
+  extraRuns       Int       @default(0)
+  extraType       ExtraType @default(NONE)
+  wicket          Boolean   @default(false)
+  wicketKind      String?
+  dismissedPlayer String?
+  deliveryType    String    @default("LEGAL")
+  createdAt       DateTime  @default(now())
+  match           Match     @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([matchId, seq])
+  @@index([matchId, innings, over])
+}
+
+model Prediction {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  matchId   Int
+  innings   Int
+  over      Int
+  bucket    String
+  points    Int      @default(0)
+  isSettled Boolean  @default(false)
+  isCorrect Boolean?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  match     Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, matchId, innings, over])
+  @@index([matchId, innings, over])
+}
+
+model Chat {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  matchId   Int
+  message   String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  match     Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@index([matchId, createdAt])
+  @@index([userId, createdAt])
+}

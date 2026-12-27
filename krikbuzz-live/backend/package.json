@@ -1,0 +1,32 @@
+{
+  "name": "krikbuzz-live-backend",
+  "version": "1.0.0",
+  "description": "Krikbuzz Live - Backend (Express, SQLite, Prisma, JWT, Google OAuth)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:deploy": "prisma migrate deploy",
+    "seed:admin": "node src/utils/seedAdmin.js",
+    "test:auth": "node src/utils/testAuth.js",
+    "test:phase2": "node src/utils/testPhase2.js",
+    "test:phase3": "node src/utils/testPhase3.js",
+    "test:phase4": "node src/utils/testPhase4.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.4.1",
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "google-auth-library": "^9.15.1",
+    "jsonwebtoken": "^9.0.2",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9",
+    "prisma": "^6.4.1"
+  }
+}

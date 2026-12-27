@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="fav-bf-rim" x1="14" y1="8" x2="106" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="45%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#00E5C4"/>
+    </linearGradient>
+    <linearGradient id="fav-bf-core" x1="20" y1="12" x2="100" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#071A36"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 6L106 23V61C106 87 86 105 60 115C34 105 14 87 14 61V23L60 6Z" fill="url(#fav-bf-core)" stroke="url(#fav-bf-rim)" stroke-width="6"/>
+  <path d="M40 84L78 46L86 54L48 92Z" fill="#E2E8F0"/>
+  <path d="M82 50L94 38" stroke="#00E5C4" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="84" cy="78" r="11" fill="#00E5C4" stroke="#FFFFFF" stroke-width="2.2"/>
+</svg>
