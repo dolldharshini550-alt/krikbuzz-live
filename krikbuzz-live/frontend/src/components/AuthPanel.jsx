@@ -155,7 +155,7 @@ export default function AuthPanel({ initialMode = 'login' }) {
     } catch (err) {
       const serverMsg = err.response?.data?.message;
       const networkMsg = !err.response
-        ? 'Cannot reach the Krikbuzz Live backend server (http://localhost:5000).'
+        ? 'Cannot reach the Krikbuzz Live backend server. Please try again.'
         : null;
       setError(serverMsg || networkMsg || 'Google authentication failed.');
     } finally {
@@ -326,7 +326,7 @@ export default function AuthPanel({ initialMode = 'login' }) {
           <div className="h-px flex-1 bg-[#081748]/15" />
         </div>
 
-        <GoogleAuthButton onSuccess={handleGoogleSuccess} onError={(msg) => setError(msg)} />
+        <GoogleAuthButton onSuccess={handleGoogleSuccess} onError={(msg) => setError(msg)} isLoading={submitting} />
 
         <p className="text-center text-[10.5px] text-white/85">
           {isLogin ? (
@@ -410,7 +410,7 @@ export default function AuthPanel({ initialMode = 'login' }) {
             </div>
           )}
 
-          <GoogleAuthButton onSuccess={handleGoogleSuccess} onError={(msg) => setError(msg)} />
+          <GoogleAuthButton onSuccess={handleGoogleSuccess} onError={(msg) => setError(msg)} isLoading={submitting} />
 
           <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-white/50">
             <div className="h-px flex-1 bg-[#081748]/15" />
